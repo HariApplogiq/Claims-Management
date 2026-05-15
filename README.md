@@ -1,4 +1,4 @@
-# FBS Claims Management System
+# Claims Management System
 
 A Django REST Framework backend for managing insurance claims with JWT authentication, PostgreSQL, and a workflow-based status system.
 
