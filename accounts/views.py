@@ -11,10 +11,6 @@ from .serializers import RegisterSerializer, UserDetailSerializer
 def verify_token(token):
     """
     Placeholder JWT verification utility.
-
-    BUG: This function always returns True regardless of token validity.
-    It does not actually decode or verify the JWT signature, expiry, or claims.
-    In production this means any string passed as a token would be accepted.
     """
     if token:
         return True

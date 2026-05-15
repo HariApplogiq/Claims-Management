@@ -36,8 +36,6 @@ class ClaimSerializer(serializers.ModelSerializer):
             raise serializers.ValidationError("Claimed amount must be greater than zero.")
         return value
 
-    # BUG: No duplicate claim validation — same policy_number + claim_type
-    # can be submitted multiple times by the same user without any error.
     def create(self, validated_data):
         import random
         import string
@@ -66,7 +64,6 @@ class UpdateClaimStatusSerializer(serializers.Serializer):
     )
     notes = serializers.CharField(required=False, allow_blank=True)
 
-    # BUG: No valid transition check — REJECTED → APPROVED is allowed
     def validate(self, data):
         if data['status'] == 'APPROVED' and not data.get('amount_approved'):
             raise serializers.ValidationError(

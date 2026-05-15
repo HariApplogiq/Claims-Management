@@ -90,13 +90,11 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
     ),
-    # BUG: No DEFAULT_PAGINATION_CLASS set — list views will return all records
 }
 
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(minutes=60),
     'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
-    # BUG: ALGORITHM key is misspelled — should be 'ALGORITHM', not 'ALGORITHMS'
     'ALGORITHMS': ['HS256'],
     'AUTH_HEADER_TYPES': ('Bearer',),
     'SIGNING_KEY': SECRET_KEY,

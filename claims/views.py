@@ -16,9 +16,6 @@ class ClaimListCreateView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        # BUG: No pagination — returns ALL claims in the database at once.
-        # On a production system with millions of records this will cause OOM / timeout.
-        # BUG: No select_related('submitted_by') — causes N+1 DB queries.
         claims = Claim.objects.all()
         serializer = ClaimListSerializer(claims, many=True)
         return Response(serializer.data)
@@ -78,10 +75,6 @@ class UpdateClaimStatusView(APIView):
         new_status = serializer.validated_data['status']
         old_status = claim.status
 
-        # BUG: The transition validation below is intentionally bypassed —
-        # the VALID_TRANSITIONS dict is defined on the class but never used here.
-        # Any status can be set regardless of the current state.
-
         amount_approved = serializer.validated_data.get('amount_approved')
         notes = serializer.validated_data.get('notes', '')
 
@@ -108,8 +101,6 @@ class MyClainsView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        # BUG: Typo in class name 'MyClainsView' (should be 'MyClaimsView')
-        # BUG: No pagination here either
         claims = Claim.objects.filter(submitted_by=request.user)
         serializer = ClaimListSerializer(claims, many=True)
         return Response(serializer.data)

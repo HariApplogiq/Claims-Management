@@ -34,8 +34,6 @@ class Claim(models.Model):
 
     class Meta:
         ordering = ['-created_at']
-        # BUG: Missing unique_together = [('policy_number', 'claim_type', 'submitted_by')]
-        # BUG: Missing db_index=True on 'status' and 'policy_number' fields
 
 
 class ClaimDocument(models.Model):
