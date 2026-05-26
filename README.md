@@ -1,4 +1,4 @@
-# FBS Backend Interview Repo
+# Backend Claims Management
 
 A small FastAPI + SQLAlchemy claims-management service for an insurance claims
 workflow.
